@@ -1,0 +1,45 @@
+COMPSCI 532: Final Project Proposal
+Abhilasha Senapati, Avinash Nandayala, Tanvi Agarwal, Varun Panigrahy
+Project Title
+Distributed Song Recommendation System using Apache Spark
+Project Overview
+The goal of this project is to design and implement a scalable, distributed song recommendation system using Apache Spark. The system will process large-scale song listening and
+metadata datasets to generate personalized song recommendations. The focus will be on
+demonstrating data locality, distributed data processing, fault tolerance, and performance
+optimization within the Spark ecosystem. By leveraging Spark’s distributed computation
+model and MLlib, we aim to show how a real-world machine learning system can be engineered for scalability and performance across nodes.
+Milestone Goals
+1. Implement a Spark data ingestion and preprocessing pipeline for the Million Song Dataset
+(or equivalent), cleaning missing entries, normalizing fields, and caching intermediate
+results.
+2. Build and validate a baseline collaborative filtering model (ALS) using Spark MLlib with
+a small subset of users and songs (≤10,000).
+3. Develop Spark scripts to benchmark local vs distributed execution (single node vs multiexecutor) and collect runtime and memory usage statistics via Spark UI.
+4. Produce an initial runtime scalability chart comparing execution time versus dataset size
+(100K, 500K, 1M rows).
+5. Document system architecture and partial performance observations in a milestone report,
+identifying potential bottlenecks and planned optimizations.
+1
+Final Project Goals
+1. Extend the recommendation system to full dataset scale (≥1M user–song pairs) using
+distributed ALS and measure training throughput across varying Spark cluster sizes.
+2. Implement an adaptive caching and partitioning strategy to optimize data locality and
+reduce shuffle overhead during model training and evaluation.
+3. Add content-based recommendation functionality (using genre, artist, and tempo features) and compare it against collaborative filtering on Precision@K and RMSE metrics.
+4. Develop a visualization dashboard (Matplotlib or Spark UI screenshots) showing runtime,
+partition count, and caching effect on performance.
+5. Produce a performance analysis chart assessing algorithm runtime versus number of partitions, dataset size, and ALS rank parameter.
+6. Record a 10-minute demo video presenting architecture diagrams, Spark job DAGs, experimental results, and recommendations for system improvements.
+Expected Results and Deliverables
+The final deliverables will include:
+• Source code with in-line documentation and a README file.
+• Experimental analysis showing runtime and accuracy comparisons.
+• A 10-minute video presentation including slides, system architecture, and performance
+charts.
+• Visualizations of Spark execution DAGs, job runtime graphs, and recommendation outputs.
+Relevance to Course
+This project aligns directly with the course objectives by demonstrating distributed data
+processing, data locality, parallelism, and system-level design principles. It highlights how
+data science workloads can be engineered efficiently for large-scale environments and provides
+practical experience with Spark, a core data system discussed throughout the course.
+

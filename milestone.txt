@@ -1,0 +1,22 @@
+COMPSI: 532 - Project Milestone  
+
+Distributed Song Recommendation System using Apache Spark
+
+Abhilasha Senapati, Avinash Nandayala, Tanvi Agarwal, Varun Panigrahy
+Proposed Milestone Goals and Progress:
+Implement a Spark data ingestion and preprocessing pipeline for the Million Song Dataset (or equivalent), cleaning missing entries, normalizing fields, and caching intermediate results - COMPLETED
+
+Build and validate a baseline collaborative filtering model (ALS) using Spark MLlib with a small subset of users and songs (≤10,000) - COMPLETED
+
+Develop Spark scripts to benchmark local vs distributed execution (single node vs multi-executor) and collect runtime and memory usage statistics via Spark UI - INCOMPLETE
+The current implementation only includes single-node Spark execution in Google Colab. We have not yet set up a multi-executor cluster environment or developed comparison scripts between local and distributed execution modes. To get back on track, we will set up a multi-node Spark cluster (either using Dataproc on GCP or a local cluster setup) and create benchmarking scripts that run the same ALS training job on both single-node and multi-executor configurations, collecting runtime and memory statistics from the Spark UI for comparison.
+
+Produce an initial runtime scalability chart comparing execution time versus dataset size (100K, 300K, 500K rows) - COMPLETED
+While we have implemented timing code that runs ALS training on different dataset sizes (100K, 300K, 500K). The 500K run may not have completed, and we have not yet created a visualization chart showing the scalability relationship. Additionally, we need to extend this to 1M rows as specified. To get back on track, we will complete the timing runs for all specified sizes (100K, 300K, 500K rows), compile the results into a structured table, and create a visualization chart using Matplotlib showing execution time versus dataset size.
+
+Document system architecture and partial performance observations in a milestone report, identifying potential bottlenecks and planned optimizations - INCOMPLETE
+This milestone report is currently being created. We have not yet documented the system architecture with diagrams, nor have we analyzed performance observations to identify bottlenecks. To get back on track, we will complete this milestone report with architecture documentation, include Spark UI screenshots showing job execution DAGs, analyze the timing results we've collected to identify performance bottlenecks (such as shuffle operations, memory pressure, or data locality issues), and outline planned optimizations for the final project phase.
+
+
+
+
